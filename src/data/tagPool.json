@@ -1,0 +1,8 @@
+[
+  { "id": "tag_spicy_0", "label": "不辣", "category": "spice", "enabled": true },
+  { "id": "tag_spicy_1", "label": "微辣", "category": "spice", "enabled": true },
+  { "id": "tag_cuisine_home", "label": "家常", "category": "cuisine", "enabled": true },
+  { "id": "tag_method_fry", "label": "炒", "category": "method", "enabled": true },
+  { "id": "tag_method_boil", "label": "煮", "category": "method", "enabled": true },
+  { "id": "tag_method_steam", "label": "蒸", "category": "method", "enabled": true }
+]

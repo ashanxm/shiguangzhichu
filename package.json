@@ -1,0 +1,23 @@
+{
+  "name": "shiguangzhichu",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "食光智厨——AI 驱动的一日三餐管家",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server/index.js",
+    "start": "node server/index.js"
+  },
+  "devDependencies": {
+    "vite": "^5.4.10"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,51 @@
+:root {
+  /* 绿色品牌色阶（保留深绿主色，扩展层次） */
+  --brand: #2e7d32;
+  --brand-dark: #1b5e20;
+  --brand-mid: #43a047;
+  --brand-light: #66bb6a;
+  --brand-50: #e8f5e9;
+  --brand-100: #c8e6c9;
+
+  /* 中性色（带冷绿调，替代纯灰） */
+  --bg: #f2f7f3;
+  --bg-soft: #eaf3ec;
+  --card: #ffffff;
+  --text: #1f2a24;
+  --text-soft: #4a5a50;
+  --muted: #7a8a80;
+  --border: #e0e9e2;
+  --border-soft: #eef4f0;
+
+  /* 状态色 */
+  --warn: #f57c00;
+  --danger: #e53935;
+  --info: #1976d2;
+
+  /* 圆角 scale */
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* 间距 scale（命名按语义） */
+  --space-xs: 6px;
+  --space-sm: 10px;
+  --space: 14px;
+  --space-md: 18px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* 阴影 scale（统一带绿色调，与品牌一致） */
+  --shadow-sm: 0 1px 3px rgba(27, 94, 32, .08);
+  --shadow-md: 0 4px 16px rgba(27, 94, 32, .10);
+  --shadow-lg: 0 10px 30px rgba(27, 94, 32, .14);
+
+  /* 动效曲线 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  /* 轻微回弹：只用于 chip / 图标这类小元素，不用于整体位移 */
+  --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1);
+}

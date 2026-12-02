@@ -1,0 +1,23 @@
+# Render 部署蓝图：免费 Web 服务 + Neon 免费 PostgreSQL
+# 用法：把仓库推送到 GitHub → Render 新建 Blueprint 并选中本文件 → 填写两个密钥
+services:
+  - type: web
+    name: shiguangzhichu
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20.18.0"
+      # Neon 控制台里的连接串，形如 postgresql://user:pass@ep-xxx.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+      - key: DATABASE_URL
+        sync: false
+      - key: PGSSL
+        value: "true"
+      - key: GLM_API_KEY
+        sync: false
+      - key: GLM_API_BASE
+        value: https://open.bigmodel.cn/api/paas/v4

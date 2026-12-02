@@ -1,0 +1,8 @@
+[
+  { "name": "西红柿", "category": "veg", "edibleRatio": 0.97, "caloriesPer100g": 20, "proteinPer100g": 0.9, "source": "中国食物成分表（第6版）" },
+  { "name": "鸡蛋", "category": "protein", "edibleRatio": 0.88, "caloriesPer100g": 144, "proteinPer100g": 13.3, "source": "中国食物成分表（第6版）" },
+  { "name": "牛奶", "category": "protein", "edibleRatio": 1.0, "caloriesPer100g": 54, "proteinPer100g": 3.0, "source": "中国食物成分表（第6版）" },
+  { "name": "鸡胸肉", "category": "protein", "edibleRatio": 1.0, "caloriesPer100g": 133, "proteinPer100g": 19.4, "source": "中国食物成分表（第6版）" },
+  { "name": "大米", "category": "staple", "edibleRatio": 1.0, "caloriesPer100g": 346, "proteinPer100g": 7.4, "source": "中国食物成分表（第6版）" },
+  { "name": "土豆", "category": "staple", "edibleRatio": 0.94, "caloriesPer100g": 81, "proteinPer100g": 2.6, "source": "中国食物成分表（第6版）" }
+]

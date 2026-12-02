@@ -1,0 +1,4 @@
+export const presetRecipes = [
+  { id: "preset_1", name: "番茄炒蛋", scene: "onePerson", reason: "高蛋白低脂，10 分钟出锅", cookTime: 10, difficulty: "easy", calories: 320, protein: 22, tags: ["家常", "快手"], ingredients: [{ name: "西红柿", amount: 2, unit: "个" }, { name: "鸡蛋", amount: 2, unit: "个" }], steps: ["西红柿切块", "蛋液打散", "热油炒蛋盛出", "下番茄炒出汁", "回锅翻炒调味"], source: "preset" },
+  { id: "preset_2", name: "水煮鸡胸", scene: "fatLoss", reason: "低脂高蛋白，减脂首选", cookTime: 15, difficulty: "easy", calories: 220, protein: 38, tags: ["减脂", "煮"], ingredients: [{ name: "鸡胸肉", amount: 200, unit: "g" }], steps: ["鸡胸肉冷水下锅", "加姜片料酒", "煮 12 分钟", "捞出切片"], source: "preset" }
+];

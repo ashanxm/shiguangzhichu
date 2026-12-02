@@ -1,0 +1,8 @@
+[
+  { "name": "西红柿", "productionFactor": 1.3, "wasteFactor": 0.2, "unit": "kg", "source": "公开排放系数数据集" },
+  { "name": "鸡蛋", "productionFactor": 4.0, "wasteFactor": 0.3, "unit": "kg", "source": "公开排放系数数据集" },
+  { "name": "牛奶", "productionFactor": 1.5, "wasteFactor": 0.4, "unit": "kg", "source": "公开排放系数数据集" },
+  { "name": "鸡胸肉", "productionFactor": 6.5, "wasteFactor": 0.5, "unit": "kg", "source": "公开排放系数数据集" },
+  { "name": "大米", "productionFactor": 3.2, "wasteFactor": 0.3, "unit": "kg", "source": "公开排放系数数据集" },
+  { "name": "土豆", "productionFactor": 0.9, "wasteFactor": 0.2, "unit": "kg", "source": "公开排放系数数据集" }
+]
