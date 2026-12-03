@@ -2,7 +2,6 @@ import { renderRecommend } from "./modules/recommend/index.js";
 import { renderMealplan } from "./modules/mealplan/index.js";
 import { renderInventory } from "./modules/inventory/index.js";
 import { renderDiary } from "./modules/diary/index.js";
-import { renderDashboard } from "./modules/dashboard/index.js";
 import { renderNutrition } from "./modules/nutrition/index.js";
 import { renderPurchase } from "./modules/purchase/index.js";
 import { renderResale } from "./modules/resale/index.js";
@@ -16,7 +15,6 @@ const routes = {
   "/mealplan": renderMealplan,
   "/inventory": renderInventory,
   "/diary": renderDiary,
-  "/dashboard": renderDashboard,
   "/nutrition": renderNutrition,
   "/purchase": renderPurchase,
   "/resale": renderResale,
@@ -27,6 +25,11 @@ const routes = {
 export function initRouter(store) {
   const render = () => {
     const hash = location.hash.replace(/^#/, "") || "/";
+    // 旧链接兼容：#/dashboard 已并入日记页
+    if (hash === "/dashboard") {
+      location.replace("#/diary");
+      return;
+    }
     const view = document.getElementById("view");
     if (!view) return;
 

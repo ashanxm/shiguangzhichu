@@ -107,13 +107,15 @@ function serveStatic(req, res) {
           sendJSON(res, 404, { message: "not found", hint: "请先运行 npm run build 生成 dist" });
           return;
         }
-        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
         res.end(html);
       });
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
+    // index.html 不缓存（保证每次拿到最新构建），带哈希的静态资源可长期缓存
+    const cache = ext === ".html" ? "no-cache" : urlPath.startsWith("/assets/") ? "public, max-age=31536000, immutable" : "no-cache";
+    res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream", "Cache-Control": cache });
     res.end(data);
   });
 }

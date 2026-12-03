@@ -27,7 +27,6 @@ export function initApp(store) {
       <a href="#/" class="active" aria-current="page"><span class="ic">🍲</span>荐菜</a>
       <a href="#/inventory"><span class="ic">🧊</span>库存</a>
       <a href="#/diary"><span class="ic">📝</span>日记</a>
-      <a href="#/dashboard"><span class="ic">📊</span>看板</a>
       <a href="#/nutrition"><span class="ic">💰</span>账本</a>
       <a href="#/settings"><span class="ic">👤</span>我的</a>
     </nav>
