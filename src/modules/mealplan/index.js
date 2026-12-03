@@ -67,7 +67,6 @@ export function renderMealplan(container, state, store) {
             <span class="mp-amt">需 ${g.needAmount}${g.unit || ""} · 已有 ${g.haveAmount}${g.unit || ""}</span>
             <span class="tag warn">缺 ${g.gapAmount}${g.unit || ""}</span>
             <span class="mp-price" title="${tip}">≈ ¥${(g.estPrice || 0).toFixed(1)}</span>
-            <a class="mp-buy" href="https://s.taobao.com/search?q=${encodeURIComponent(g.name)}" target="_blank" rel="noopener" title="去淘宝搜索比价">搜</a>
           </div>`;
         })
         .join("")
@@ -142,7 +141,7 @@ export function renderMealplan(container, state, store) {
         }
         ta.remove();
       }
-      copyBtn.textContent = done ? "✅ 已复制，去 App 粘贴" : "复制失败，请手动选择";
+      copyBtn.textContent = done ? "✅ 已复制，去多多买菜粘贴" : "复制失败，请手动选择";
       setTimeout(() => (copyBtn.textContent = "复制采购清单"), 2500);
     };
   }
