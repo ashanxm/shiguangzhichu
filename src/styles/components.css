@@ -302,6 +302,8 @@ input[type="file"].hidden-file { display: none; }
 .mp-seg button + button { border-left: 1px solid var(--border); }
 .mp-seg button.active { background: var(--brand); color: #fff; }
 .mp-seg button:disabled { opacity: .6; cursor: default; }
+.mp-buy { font-size: 11px; color: var(--brand); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.mp-buy:hover { background: var(--border-soft); }
 .mp-actions { margin-top: 14px; }
 .mp-back {
   display: block; text-align: center; text-decoration: none;

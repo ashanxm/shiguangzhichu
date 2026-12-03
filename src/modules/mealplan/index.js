@@ -67,6 +67,7 @@ export function renderMealplan(container, state, store) {
             <span class="mp-amt">需 ${g.needAmount}${g.unit || ""} · 已有 ${g.haveAmount}${g.unit || ""}</span>
             <span class="tag warn">缺 ${g.gapAmount}${g.unit || ""}</span>
             <span class="mp-price" title="${tip}">≈ ¥${(g.estPrice || 0).toFixed(1)}</span>
+            <a class="mp-buy" href="https://s.taobao.com/search?q=${encodeURIComponent(g.name)}" target="_blank" rel="noopener" title="去淘宝搜索比价">搜</a>
           </div>`;
         })
         .join("")
@@ -109,12 +110,42 @@ export function renderMealplan(container, state, store) {
       <div class="mp-list">${gapRows}</div>
       ${gapTotal}
       <div class="mp-actions">
-        ${gaps.length ? `<button id="mp-inbound" class="btn-block">一键补齐</button>` : ""}
+        ${gaps.length ? `<button id="mp-copy" class="btn-block" style="margin-top:8px">复制采购清单</button>
+        <button id="mp-inbound" class="btn-block" style="margin-top:8px">一键补齐</button>` : ""}
         <button id="mp-consume" class="btn-block" style="margin-top:8px">开始制作</button>
         <a href="#/" class="btn-block mp-back">返回荐菜</a>
       </div>
     </div>
   `;
+
+  // 复制采购清单：多多买菜/美团等没有开放接口，复制后到 App 搜索框粘贴最省事
+  const copyBtn = container.querySelector("#mp-copy");
+  if (copyBtn) {
+    copyBtn.onclick = async () => {
+      const text = gaps.map((g) => `${g.name} ${g.gapAmount}${g.unit || ""}`).join("\n");
+      let done = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        done = true;
+      } catch (e) {
+        // http 页面没有剪贴板权限，退回到 textarea 选中复制
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          done = document.execCommand("copy");
+        } catch (e2) {
+          done = false;
+        }
+        ta.remove();
+      }
+      copyBtn.textContent = done ? "✅ 已复制，去 App 粘贴" : "复制失败，请手动选择";
+      setTimeout(() => (copyBtn.textContent = "复制采购清单"), 2500);
+    };
+  }
 
   // 一键补齐缺口：把缺失食材入库（复用 INVENTORY_INBOUND），随后重渲染刷新缺口
   const inboundBtn = container.querySelector("#mp-inbound");
