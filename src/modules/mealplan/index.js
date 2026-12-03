@@ -141,7 +141,7 @@ export function renderMealplan(container, state, store) {
         }
         ta.remove();
       }
-      copyBtn.textContent = done ? "✅ 已复制，去多多买菜粘贴" : "复制失败，请手动选择";
+      copyBtn.textContent = done ? "✅ 已复制" : "复制失败，请手动选择";
       setTimeout(() => (copyBtn.textContent = "复制采购清单"), 2500);
     };
   }
