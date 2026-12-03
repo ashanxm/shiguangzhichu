@@ -1,0 +1,20 @@
+# Cloudflare Workers 部署配置（0 元方案，无需服务器与信用卡）
+# 部署：npm run deploy（首次需先 npx wrangler login 授权）
+name = "shiguangzhichu"
+main = "server/worker.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 静态资源：构建产物 dist/，未知路径回退到 index.html（hash 路由够用）
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[vars]
+GLM_API_BASE = "https://open.bigmodel.cn/api/paas/v4"
+
+# 机密变量用命令写入，不落盘：
+#   npx wrangler secret put DATABASE_URL
+#   npx wrangler secret put GLM_API_KEY
