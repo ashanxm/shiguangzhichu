@@ -295,6 +295,13 @@ input[type="file"].hidden-file { display: none; }
 .mp-total b { color: var(--brand-dark); font-size: 16px; }
 .mp-steps { margin: 8px 0 0; padding-left: 22px; }
 .mp-steps li { margin: 7px 0; line-height: 1.65; color: var(--text-soft); }
+.mp-step-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.mp-step-head h3 { margin: 0; }
+.mp-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: #fff; }
+.mp-seg button { border: 0; background: transparent; padding: 5px 12px; font-size: 12px; color: var(--text-soft); cursor: pointer; transition: background .18s ease, color .18s ease; }
+.mp-seg button + button { border-left: 1px solid var(--border); }
+.mp-seg button.active { background: var(--brand); color: #fff; }
+.mp-seg button:disabled { opacity: .6; cursor: default; }
 .mp-actions { margin-top: 14px; }
 .mp-back {
   display: block; text-align: center; text-decoration: none;

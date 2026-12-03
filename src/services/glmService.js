@@ -270,6 +270,52 @@ export async function recommend({ imageBase64, scene, budget = 0, extra = "", ex
   }
 }
 
+// 步骤详解：把简略做法扩写成新手能照做的详细步骤（用户点「详细」时才调用）
+export async function expandSteps(recipe) {
+  const name = recipe?.name || "这道菜";
+  const ings = (recipe?.ingredients || [])
+    .map((i) => `${i.name}${i.amount ? " " + i.amount + (i.unit || "") : ""}`)
+    .join("、");
+  const brief = (recipe?.steps || []).join("；");
+
+  const body = {
+    model: CONFIG.GLM_MODEL,
+    messages: [
+      {
+        role: "system",
+        content: "你是经验丰富的家常菜厨师，擅长把简略做法写成新手能照着做的详细步骤。只输出 JSON，不要多余文字。"
+      },
+      {
+        role: "user",
+        content:
+          `菜名：${name}\n食材：${ings || "见菜名"}\n现有简略步骤：${brief || "无"}\n` +
+          '请输出 JSON：{"steps":["..."]}。要求：6-8 步；每步 25-50 字；写清火候（大火/中火/中小火）、时间（如"约 2 分钟"）、判断标准（如"边缘金黄""汤汁收浓"）；不要带序号。'
+      }
+    ],
+    temperature: 0.5,
+    max_tokens: 1024
+  };
+
+  try {
+    const res = await http.post(CONFIG.GLM_API_BASE + "/chat/completions", body);
+    const text = res?.choices?.[0]?.message?.content || "";
+    const obj = tryParseJSON(text);
+    const steps = Array.isArray(obj?.steps) ? obj.steps.map((s) => String(s)).filter(Boolean) : [];
+    if (!steps.length) return { ok: false, error: { type: "PARSE_FAILED", message: errorMessage("PARSE_FAILED") } };
+    return { ok: true, steps };
+  } catch (e) {
+    let type = "UNKNOWN";
+    if (e instanceof AppError) {
+      if (e.code === "HTTP_503") type = "NO_API_KEY";
+      else if (e.code === "HTTP_401") type = "HTTP_401";
+      else type = e.code;
+    } else if (e?.name === "AbortError") {
+      type = "NETWORK";
+    }
+    return { ok: false, error: { type, message: errorMessage(type) } };
+  }
+}
+
 // 拍照识别库存：传图返回食材清单（先确认再入库）
 export async function recognizeInventory({ imageBase64 }) {
   const imgBytes = imageBase64 ? Math.round((imageBase64.length * 3) / 4) : 0;

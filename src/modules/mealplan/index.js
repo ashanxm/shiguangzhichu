@@ -1,4 +1,5 @@
 import { computeGaps } from "../../services/purchaseService.js";
+import { expandSteps } from "../../services/glmService.js";
 import { formatDate, inferMealType } from "../../utils/date.js";
 import { PRICE_SOURCES, priceInfo } from "../../data/foodPrices.js";
 
@@ -47,10 +48,10 @@ export function renderMealplan(container, state, store) {
         .join("")
     : `<p class="muted">AI 未返回这道菜的食材明细</p>`;
 
-  // 制作步骤
-  const stepsHtml = (recipe.steps || []).length
-    ? recipe.steps.map((s, i) => `<li>${s}</li>`).join("")
-    : `<li class="muted">AI 未返回这道菜的制作步骤</li>`;
+  // 制作步骤：简洁（AI 原始 3 步）/ 详细（按需展开）两种视图
+  const briefSteps = (recipe.steps || []).length
+    ? recipe.steps
+    : ["AI 未返回这道菜的制作步骤"];
 
   // 采购缺口清单（价格悬浮可看各买菜渠道报价）
   const gapRows = gaps.length
@@ -92,8 +93,15 @@ export function renderMealplan(container, state, store) {
     </div>
 
     <div class="card">
-      <h3><span class="ic">👨‍🍳</span>制作步骤</h3>
-      <ol class="mp-steps">${stepsHtml}</ol>
+      <div class="mp-step-head">
+        <h3><span class="ic">👨‍🍳</span>制作步骤</h3>
+        <div class="mp-seg" id="mp-step-seg" role="tablist" aria-label="步骤详略切换">
+          <button type="button" data-mode="brief" role="tab" aria-selected="true">简洁</button>
+          <button type="button" data-mode="detail" role="tab" aria-selected="false">详细</button>
+        </div>
+      </div>
+      <ol class="mp-steps" id="mp-steps">${briefSteps.map((s) => `<li>${s}</li>`).join("")}</ol>
+      <p class="muted" id="mp-step-tip" style="font-size:12px;margin:6px 0 0" hidden></p>
     </div>
 
     <div class="card">
@@ -145,4 +153,80 @@ export function renderMealplan(container, state, store) {
       }
     };
   }
+
+  // ===== 步骤详略切换：简洁（默认） / 详细（按需让 AI 展开，结果本地缓存）=====
+  const seg = container.querySelector("#mp-step-seg");
+  const stepsEl = container.querySelector("#mp-steps");
+  const tipEl = container.querySelector("#mp-step-tip");
+  const MODE_KEY = "sgzc:stepsMode";
+  const cacheKey = (id) => "sgzc:detail:" + id;
+
+  const readCache = () => {
+    try {
+      const raw = localStorage.getItem(cacheKey(recipe.id));
+      const arr = raw ? JSON.parse(raw) : null;
+      return Array.isArray(arr) && arr.length ? arr : null;
+    } catch (e) {
+      return null;
+    }
+  };
+  const writeCache = (steps) => {
+    try {
+      localStorage.setItem(cacheKey(recipe.id), JSON.stringify(steps));
+    } catch (e) {
+      /* 隐私模式下忽略 */
+    }
+  };
+  const paint = (list, tip) => {
+    stepsEl.innerHTML = list.map((s) => `<li>${s}</li>`).join("");
+    tipEl.hidden = !tip;
+    tipEl.textContent = tip || "";
+  };
+  const markActive = (mode) => {
+    seg.querySelectorAll("button").forEach((b) => {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+  };
+
+  const applyMode = async (mode) => {
+    try {
+      localStorage.setItem(MODE_KEY, mode);
+    } catch (e) {
+      /* 隐私模式下忽略 */
+    }
+    markActive(mode);
+    if (mode === "brief") {
+      paint(briefSteps, "");
+      return;
+    }
+    const cached = readCache();
+    if (cached) {
+      paint(cached, "已按你的食材展开为可照做的详细步骤");
+      return;
+    }
+    paint([], "正在生成详细步骤…");
+    seg.querySelectorAll("button").forEach((b) => (b.disabled = true));
+    const r = await expandSteps(recipe);
+    seg.querySelectorAll("button").forEach((b) => (b.disabled = false));
+    if (r && r.ok && r.steps.length) {
+      writeCache(r.steps);
+      paint(r.steps, "已按你的食材展开为可照做的详细步骤");
+    } else {
+      paint(briefSteps, "详细步骤生成失败：" + ((r && r.error && r.error.message) || "请稍后重试"));
+      markActive("brief");
+    }
+  };
+
+  let initMode = "brief";
+  try {
+    initMode = localStorage.getItem(MODE_KEY) === "detail" ? "detail" : "brief";
+  } catch (e) {
+    initMode = "brief";
+  }
+  seg.querySelectorAll("button").forEach((b) => {
+    b.onclick = () => applyMode(b.dataset.mode);
+  });
+  applyMode(initMode);
 }
