@@ -1,7 +1,7 @@
-import { computeGaps } from "../../services/purchaseService.js";
+﻿import { computeGaps } from "../../services/purchaseService.js";
 import { expandSteps } from "../../services/glmService.js";
 import { formatDate, inferMealType } from "../../utils/date.js";
-import { PRICE_SOURCES, priceInfo } from "../../data/foodPrices.js";
+import { priceInfo } from "../../data/foodPrices.js";
 
 const DIFFICULTY_LABEL = { easy: "简单", medium: "中等", hard: "较难" };
 
@@ -74,7 +74,7 @@ export function renderMealplan(container, state, store) {
 
   const gapTotal = gaps.length
     ? `<div class="mp-total">预计采购金额 ≈ <b>¥${totalGapCost.toFixed(1)}</b></div>
-       <div class="muted" style="font-size:12px;margin-top:6px">参考 ${PRICE_SOURCES.join(" / ")} 公开价（非实时），悬浮单行价格可看各渠道报价</div>`
+       <div class="muted" style="font-size:12px;margin-top:6px">参考公开均价（非实时），悬浮查看渠道报价</div>`
     : "";
 
   container.innerHTML = `
@@ -109,8 +109,8 @@ export function renderMealplan(container, state, store) {
       <div class="mp-list">${gapRows}</div>
       ${gapTotal}
       <div class="mp-actions">
-        ${gaps.length ? `<button id="mp-inbound" class="btn-block">一键补齐缺口（入库）</button>` : ""}
-        <button id="mp-consume" class="btn-block" style="margin-top:8px">开始制作（扣减库存）</button>
+        ${gaps.length ? `<button id="mp-inbound" class="btn-block">一键补齐</button>` : ""}
+        <button id="mp-consume" class="btn-block" style="margin-top:8px">开始制作</button>
         <a href="#/" class="btn-block mp-back">返回荐菜</a>
       </div>
     </div>
@@ -148,7 +148,7 @@ export function renderMealplan(container, state, store) {
       renderMealplan(container, store.getState(), store);
       const btn = container.querySelector("#mp-consume");
       if (btn) {
-        btn.textContent = "✅ 已开始制作，库存已扣减 · 日记已记录";
+        btn.textContent = "✅ 已记录";
         btn.disabled = true;
       }
     };
@@ -203,7 +203,7 @@ export function renderMealplan(container, state, store) {
     }
     const cached = readCache();
     if (cached) {
-      paint(cached, "已按你的食材展开为可照做的详细步骤");
+      paint(cached, "已展开为详细步骤");
       return;
     }
     paint([], "正在生成详细步骤…");
@@ -212,7 +212,7 @@ export function renderMealplan(container, state, store) {
     seg.querySelectorAll("button").forEach((b) => (b.disabled = false));
     if (r && r.ok && r.steps.length) {
       writeCache(r.steps);
-      paint(r.steps, "已按你的食材展开为可照做的详细步骤");
+      paint(r.steps, "已展开为详细步骤");
     } else {
       paint(briefSteps, "详细步骤生成失败：" + ((r && r.error && r.error.message) || "请稍后重试"));
       markActive("brief");
