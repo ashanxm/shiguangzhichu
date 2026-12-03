@@ -62,14 +62,6 @@ export function renderAuth(container, state, store) {
         <div class="auth-foot">
           <button type="button" class="auth-guest" id="auth-guest">先以游客模式试用</button>
           <p class="muted">游客数据只存在这台设备；登录后可在「我的」里导入到账号。</p>
-          <details id="auth-db-field" style="margin-top:12px;text-align:left" ${authService.hasDb() ? "" : "open"}>
-            <summary class="muted" style="font-size:12px;cursor:pointer">数据库连接设置</summary>
-            <input id="auth-dburl" type="password" autocomplete="off" spellcheck="false"
-              placeholder="postgresql://user:pass@xxx.neon.tech/neondb?sslmode=require"
-              value="${authService.getDbUrl().replace(/"/g, "&quot;")}"
-              style="width:100%;margin-top:8px;padding:8px;font-size:12px" />
-            <p class="muted" style="font-size:11px;margin:6px 0 0">只保存在这台设备，不会写入代码或上传。</p>
-          </details>
         </div>
       </div>
     </section>`;
@@ -81,7 +73,6 @@ export function renderAuth(container, state, store) {
   const nameInput = container.querySelector("#auth-username");
   const passInput = container.querySelector("#auth-password");
   const pass2Input = container.querySelector("#auth-password2");
-  const dbInput = container.querySelector("#auth-dburl");
 
   const showError = (msg) => {
     errEl.textContent = msg;
@@ -136,13 +127,6 @@ export function renderAuth(container, state, store) {
     }
     setBusy(true);
     errEl.classList.remove("show");
-    const dbUrl = dbInput.value.trim();
-    if (dbUrl) authService.setDbUrl(dbUrl);
-    if (!authService.hasDb()) {
-      showError("请先在下方「数据库连接设置」里填写数据库连接串");
-      setBusy(false);
-      return;
-    }
     try {
       const user =
         mode === "register"
