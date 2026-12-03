@@ -37,7 +37,8 @@
 
 /* ===== 视图容器：切换淡入 ===== */
 .view {
-  padding: var(--space-md) var(--space) var(--space-xl);
+  /* 底部给固定导航栏让位，否则最后一块内容会被压在导航下面 */
+  padding: var(--space-md) var(--space) calc(var(--space-xl) + 72px + env(safe-area-inset-bottom));
   animation: viewIn .38s var(--ease-out) both;
 }
 @keyframes viewIn {
@@ -486,3 +487,16 @@ body.auth-mode .view { padding-bottom: var(--space-lg); }
 .btn-ghost:hover { background: var(--brand-100); color: var(--brand-dark); box-shadow: none; }
 .btn-danger { background: #ffebee; color: #c62828; box-shadow: none; }
 .btn-danger:hover { background: #ffcdd2; color: #b71c1c; box-shadow: none; }
+
+/* ===== 手机端：压缩头部与卡片留白，减少首屏局促感 ===== */
+@media (max-width: 480px) {
+  .app-header { padding: 14px 16px 20px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+  .app-header h1 { font-size: 23px; }
+  .app-header h1 .logo { font-size: 19px; }
+  .app-header p { font-size: 12px; margin-top: 2px; }
+  .view { padding-left: 12px; padding-right: 12px; }
+  .card { padding: 14px; }
+  .chips { gap: 6px; }
+  .chip { padding: 6px 11px; font-size: 12px; }
+  .card h3 { font-size: 16px; }
+}
